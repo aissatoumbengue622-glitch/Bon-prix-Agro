@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183a28">
+    <meta name="description" content="Consultez et gérez les relevés de prix agricoles des marchés du Sénégal, même hors ligne.">
+    <title>Bon Prix Agro — Prix des marchés du Sénégal</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#accueil" aria-label="Bon Prix Agro, accueil">
+        <img src="./icon.svg" alt="" width="42" height="42">
+        <span>Bon Prix <b>Agro</b></span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="#marches">Prix &amp; marchés</a>
+        <a href="#gestion">Gestion</a>
+        <a href="#aide">À propos</a>
+      </nav>
+      <button class="button button-light install-button" id="install-button" type="button" hidden>Installer l’app</button>
+    </header>
+
+    <main>
+      <section class="hero" id="accueil">
+        <div class="hero-content">
+          <p class="eyebrow">Sénégal · 14 régions · Fonctionne hors ligne</p>
+          <h1>Les prix du marché,<br>près de chez vous.</h1>
+          <p class="hero-copy">Consultez les relevés agricoles enregistrés et comparez les prix par marché. Les données restent sur cet appareil et sont disponibles sans connexion.</p>
+          <a class="button button-sand" href="#marches">Explorer les relevés <span aria-hidden="true">↓</span></a>
+        </div>
+        <aside class="hero-note">
+          <span class="note-icon" aria-hidden="true">🌾</span>
+          <strong>Des prix réels, pas d’estimations</strong>
+          <p>Les relevés ne s’affichent qu’après avoir été saisis ou importés. Chaque prix est associé à sa date de constatation.</p>
+        </aside>
+      </section>
+
+      <section class="stats" aria-label="Statistiques">
+        <div><span class="stat-number" id="stat-count">0</span><span>relevé(s)</span></div>
+        <div><span class="stat-number" id="stat-products">0</span><span>produit(s)</span></div>
+        <div><span class="stat-number" id="stat-updated">—</span><span>dernier relevé</span></div>
+        <span class="connection" id="connection-status"><i></i> En ligne</span>
+      </section>
+
+      <section class="section" id="marches">
+        <div class="section-heading">
+          <div><p class="eyebrow dark">Consulter</p><h2>Prix des marchés</h2></div>
+          <button class="button button-primary" type="button" data-action="show-entry">＋ Ajouter un relevé</button>
+        </div>
+        <div class="filters panel">
+          <label>Rechercher<input id="search" type="search" placeholder="Produit, marché, commune…"></label>
+          <label>Région<select id="region-filter"><option value="">Toutes les régions</option></select></label>
+          <label>Catégorie<select id="category-filter"><option value="">Toutes les catégories</option></select></label>
+          <label>Type de vente<select id="type-filter"><option value="">Tous les types</option><option>Détail</option><option>Gros</option></select></label>
+          <button class="button button-outline clear-filters" type="button" data-action="clear-filters">Effacer</button>
+        </div>
+        <div class="results-heading"><span id="results-count">0 résultat</span><button class="text-button" type="button" data-action="show-cart">Panier <span class="cart-count" id="cart-count">0</span></button></div>
+        <div class="price-grid" id="price-list" aria-live="polite"></div>
+      </section>
+
+      <section class="section compare-section">
+        <div class="section-heading"><div><p class="eyebrow dark">Comparer</p><h2>Comparateur de prix</h2></div></div>
+        <div class="panel compare-panel">
+          <label for="compare-product">Produit à comparer</label>
+          <select id="compare-product"><option value="">Ajoutez des relevés pour comparer</option></select>
+          <div id="comparison" class="comparison"></div>
+        </div>
+      </section>
+
+      <section class="section management" id="gestion">
+        <div class="section-heading">
+          <div><p class="eyebrow dark">Administration locale</p><h2>Gérer les relevés</h2><p class="section-copy">Les modifications sont enregistrées sur cet appareil. Exportez régulièrement une copie de sauvegarde.</p></div>
+        </div>
+        <div class="management-grid">
+          <article class="panel">
+            <h3>Saisir un prix</h3>
+            <form id="entry-form">
+              <input type="hidden" id="entry-id">
+              <div class="form-grid">
+                <label>Produit<input id="product" required maxlength="80" placeholder="Ex. Oignon local"></label>
+                <label>Catégorie<select id="category" required>
+                  <option>Légumes</option><option>Tubercules &amp; Racines</option><option>Condiments &amp; Épices</option><option>Fruits</option><option>Céréales &amp; Légumineuses</option><option>Autre</option>
+                </select></label>
+                <label>Région<select id="region" required></select></label>
+                <label>Département<input id="department" required maxlength="80" placeholder="Ex. Tivaouane"></label>
+                <label>Commune<input id="commune" required maxlength="80" placeholder="Ex. Mboro"></label>
+                <label>Marché / Louma<input id="market" required maxlength="100" placeholder="Ex. Marché de Mboro"></label>
+                <label>Prix (FCFA)<input id="price" type="number" min="1" step="1" required placeholder="450"></label>
+                <label>Unité<input id="unit" required maxlength="30" value="kg" placeholder="kg, sac 50 kg…"></label>
+                <label>Type de vente<select id="sale-type"><option>Détail</option><option>Gros</option></select></label>
+                <label>Date du relevé<input id="record-date" type="date" required></label>
+                <label class="wide">Vendeur / Coopérative <span class="optional">(facultatif)</span><input id="seller" maxlength="100" placeholder="Nom du vendeur ou de la coopérative"></label>
+              </div>
+              <div class="form-actions"><button class="button button-primary" type="submit">Enregistrer le relevé</button><button class="button button-outline" id="cancel-edit" type="button" hidden>Annuler</button></div>
+            </form>
+          </article>
+          <article class="panel data-panel">
+            <h3>Importer / sauvegarder</h3>
+            <p>Importez un fichier CSV ou JSON, ou téléchargez une copie de vos relevés.</p>
+            <label class="button button-outline file-button">Importer CSV / JSON<input id="import-file" type="file" accept=".csv,.json,text/csv,application/json"></label>
+            <button class="button button-primary" type="button" data-action="export">Exporter les relevés (CSV)</button>
+            <p class="small-note">L’import ajoute des relevés; les colonnes CSV attendues sont Produit, Categorie, Region, Departement, Commune, Marche, Prix, Unite, Type, Vendeur, Date.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section help" id="aide">
+        <p class="eyebrow dark">Hors ligne &amp; confidentialité</p>
+        <h2>Vos données, sur votre appareil.</h2>
+        <p>Après une première visite avec internet, l’application et ses fonctionnalités principales restent accessibles hors ligne. Les relevés et le panier sont stockés localement dans ce navigateur et ne sont pas synchronisés entre appareils. Les liens WhatsApp et les paiements nécessitent une connexion internet.</p>
+        <p class="small-note">Pour une utilisation partagée ou une authentification administrateur réellement sécurisée, il faut un serveur. Ce mode hors ligne seul ne protège pas les données contre les autres personnes utilisant le même appareil.</p>
+      </section>
+    </main>
+
+    <footer><span>Bon Prix Agro</span><span>Observatoire des marchés du Sénégal</span></footer>
+
+    <dialog id="cart-dialog" class="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow dark">Votre panier</p><h2>Estimation</h2></div><button class="icon-button" type="button" data-action="close-dialog" aria-label="Fermer">×</button></div>
+      <div id="cart-items"></div>
+      <div id="cart-total"></div>
+      <a id="whatsapp-order" class="button button-primary" target="_blank" rel="noopener noreferrer" href="#">Préparer la commande WhatsApp</a>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

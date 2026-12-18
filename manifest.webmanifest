@@ -1,0 +1,14 @@
+{
+  "name": "Bon Prix Agro — Prix des marchés du Sénégal",
+  "short_name": "Bon Prix Agro",
+  "description": "Observatoire hors ligne des prix agricoles au Sénégal",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f4ee",
+  "theme_color": "#183a28",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
